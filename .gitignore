@@ -1,0 +1,12 @@
+# Node
+node_modules/
+dist/
+.env
+.env.*    # caso tenha .env.production, .env.dev etc.
+
+# Editor/IDE
+.vscode/
+.DS_Store
+
+# Logs
+*.log

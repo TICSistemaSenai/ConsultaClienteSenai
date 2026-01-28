@@ -1,0 +1,199 @@
+<div class="container">
+
+    <h4 class="text-center"><img src="assets/img/consulta-logo.png" class="logo" alt="Logo do SENAI"
+            aria-label="Logotipo do SENAI"></h4>
+            
+    <form id="consulta-form" [formGroup]="formConsulta">
+        <div class="form-group">
+            <label for="cnpj_cpf">CNPJ</label>
+            <div class="cnpj-container">
+                <input type="text" id="cnpj_cpf" name="cnpj_cpf" placeholder="Digite o CNPJ" formControlName="cnpj"
+                    cnpjMask />
+                <button type="button" class="btn-primary" (click)="searchClient()">Buscar</button>
+            </div>
+        </div>
+        <p class="text-center mt-4 border-bottom" *ngIf="this.resultBody != ''">Identificação do Cliente</p>
+        <div class="form-group" *ngIf="this.resultBody != ''">
+            <label for="razao_social">Razão Social</label>
+            <input type="text" id="razao_social" name="razao_social" formControlName="razaoSocial" readonly>
+        </div>
+        <div class="form-group" *ngIf="this.resultBody != ''">
+            <label for="nome_fantasia">Nome Fantasia</label>
+            <input type="text" id="nome_fantasia" name="nome_fantasia" formControlName="nomeFantasia" readonly>
+        </div>
+        <div class="form-group col-12 " *ngIf="this.resultBody != ''">
+            <label for="cnae_fiscal">CNAE</label>
+            <input type="text" id="cnae_fiscal" name="cnae_fiscal" formControlName="cnaeFiscal" readonly>
+        </div>
+        <div class="form-group" *ngIf="this.resultBody != ''">
+            <label for="logradouro">Endereço</label>
+            <input type="text" id="logradouro" name="logradouro" formControlName="logradouro" readonly>
+        </div>
+        <div class="row" *ngIf="this.resultBody != ''">
+
+            <div class="form-group col-12 col-md-6">
+                <label for="cidade">Cidade</label>
+                <input type="text" id="cidade" name="cidade" formControlName="cidade" readonly>
+            </div>
+            <div class="form-group col-12 col-md-6">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" name="bairro" formControlName="bairro" readonly>
+            </div>
+        </div>
+        <div class="row" *ngIf="this.resultBody != ''">
+
+            <div class="form-group col-12 col-md-9">
+                <label for="cep">CEP</label>
+                <input type="text" id="cep" name="cep" formControlName="cep" readonly>
+            </div>
+            <div class="form-group col-12 col-md-3">
+                <label for="uf">UF</label>
+                <input type="text" id="uf" name="uf" formControlName="uf" readonly>
+            </div>
+
+        </div>
+        <div class="row" *ngIf="this.resultBody != ''">
+
+            <div class="form-group col-12 col-md-6">
+                <label for="porte">Porte</label>
+                <input type="text" id="porte" name="porte" formControlName="porte" readonly>
+            </div>
+            <div class="form-group col-12 col-md-6">
+                <label for="segmento_cnae">Categoria</label>
+                <input type="text" id="segmento_cnae" name="segmento_cnae" formControlName="segmentoCnae" readonly>
+            </div>
+        </div>
+        <div class="row" *ngIf="this.resultBody != ''">
+            <div class="form-group col-12 col-md-4">
+                <label for="descricao_situacao_cadastral">Situação Cadastral</label>
+                <input type="text" id="descricao_situacao_cadastral" name="descricao_situacao_cadastral"
+                    formControlName="descricaoSituacaoCadastral" readonly>
+            </div>
+            <div class="form-group col-12 col-md-4">
+                <label for="associado_ciepe">Associado ao CIEPE</label>
+                <input type="text" id="associado_ciepe" name="associado_ciepe" formControlName="associadoCiepe"
+                    readonly>
+            </div>
+            <div class="form-group col-12 col-md-4">
+                <label for="segmento_cnae">Sindicalização</label>
+                <input type="text" id="status" name="status" formControlName="status" readonly>
+            </div>
+        </div>
+        <div class="row" *ngIf="this.SindicatoList.length > 0 && this.SindicatoList[0] != null">
+            <ul class="list-group">
+                <li class="list-group-item text-center" style="color: #164293;">Sindicato(s)</li>
+                <li class="list-group-item text-center" *ngFor="let sind of this.SindicatoList">
+                    {{sind}}
+                </li>
+            </ul>
+        </div>
+        <p class="text-center mt-4 border-bottom" *ngIf="this.resultBody != ''">Status Financeiro</p>
+        <div class="row" *ngIf="this.resultBody != ''">
+            <div class="form-group col-12 col-md-4">
+                <label for="descricao_situacao_cadastral">FIEPE</label>
+                <input type="text" id="descricao_situacao_cadastral" name="descricao_situacao_cadastral"
+                    formControlName="sfFiepe" readonly>
+            </div>
+            <div class="form-group  col-12 col-md-4 ">
+                <label for="data_situacao_cadastral">CIEPE</label>
+                <input type="text" id="data_situacao_cadastral" name="data_situacao_cadastral" formControlName="sfCiepe"
+                    readonly>
+            </div>
+            <div class="form-group col-12 col-md-4 ">
+                <label for="cnae_fiscal">SESI</label>
+                <input type="text" id="cnae_fiscal" name="cnae_fiscal" formControlName="sfSesi" readonly>
+            </div>
+        </div>
+
+        <div class="row" *ngIf="this.resultBody != ''">
+            <div class="form-group col-12 col-md-4">
+                <label for="descricao_situacao_cadastral">SENAI</label>
+                <input type="text" id="descricao_situacao_cadastral" name="descricao_situacao_cadastral"
+                    formControlName="sfSenai" readonly>
+            </div>
+            <div class="form-group  col-12 col-md-4">
+                <label for="data_situacao_cadastral">IEL</label>
+                <input type="text" id="data_situacao_cadastral" name="data_situacao_cadastral" formControlName="sfIel"
+                    readonly>
+            </div>
+        </div>
+
+        <div class="row mt-4" *ngIf="this.resultBody != ''">
+            <div class="form-group col-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="text-center">FIEPE</th>
+                            <th scope="col" class="text-center">CIEPE</th>
+                            <th scope="col" class="text-center">SESI</th>
+                            <th scope="col" class="text-center">SENAI</th>
+                            <th scope="col" class="text-center">IEL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center">{{formatDebit(this.vlFiepe)}}</td>
+                            <td class="text-center">{{formatDebit(this.vlCiepe)}}</td>
+                            <td class="text-center">{{formatDebit(this.vlSesi)}}</td>
+                            <td class="text-center">{{formatDebit(this.vlSenai)}}</td>
+                            <td class="text-center">{{formatDebit(this.vlIel)}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="result card text-center mt-4" *ngIf="this.resultBody != ''">
+            <p class="card-header">Elegibilidade ao Desconto</p>
+            <div class="card-body">
+                <h2>{{this.resultLabel}}</h2>
+                <p>
+                    {{this.resultBody}}
+                </p>
+            </div>
+        </div>
+
+        <div class="form-actions" *ngIf="this.resultBody != ''">
+            <button type="button" class="btn-secondary" id="btn-limpar" (click)="clearFields()">Limpar</button>
+            <app-print-file [data]="
+            {cnpj: this.cnpj,
+            dataconsulta: this.consultaDateTime,
+            razaoSocial: this.formConsulta.get('razaoSocial')?.value,
+            nomeFantasia: this.formConsulta.get('nomeFantasia')?.value,
+            cnaeFiscal: this.formConsulta.get('cnaeFiscal')?.value,
+            logradouro: this.formConsulta.get('logradouro')?.value,
+            cidade: this.formConsulta.get('cidade')?.value,
+            cep: this.formConsulta.get('cep')?.value,
+            bairro: this.formConsulta.get('bairro')?.value,
+            uf: this.formConsulta.get('uf')?.value,
+            porte: this.formConsulta.get('porte')?.value,
+            segmentoCnae: this.formConsulta.get('segmentoCnae')?.value,
+            descricaoSituacaoCadastral: this.formConsulta.get('descricaoSituacaoCadastral')?.value,
+            associadoCiepe: this.formConsulta.get('associadoCiepe')?.value,
+            status: this.formConsulta.get('status')?.value,
+            sfIel: this.formConsulta.get('sfIel')?.value,  
+            sfFiepe: this.formConsulta.get('sfFiepe')?.value,
+            sfSesi: this.formConsulta.get('sfSesi')?.value,
+            sfSenai: this.formConsulta.get('sfSenai')?.value,
+            sfCiepe: this.formConsulta.get('sfCiepe')?.value,
+            vlIel: this.vlIel,
+            vlFiepe: this.vlFiepe,
+            vlSesi: this.vlSesi,
+            vlSenai: this.vlSenai,
+            vlCiepe: this.vlCiepe,
+            sindicatos: this.SindicatoList,
+            resultLabel: this.resultLabel,
+            resultBody: this.resultBody}">
+            </app-print-file>
+        </div>
+    </form>
+
+    <div id="consulta-datetime" class="footer-datetime" *ngIf="this.resultBody != ''">
+        Data/Hora da Consulta:
+        {{ consultaDateTime.getDate().toString().padStart(2, '0') }}/{{ (consultaDateTime.getMonth() +
+        1).toString().padStart(2, '0') }}/{{ consultaDateTime.getFullYear() }}
+        -
+        {{ consultaDateTime.getHours().toString().padStart(2, '0') }}:{{
+        consultaDateTime.getMinutes().toString().padStart(2, '0') }}
+    </div>
+</div>

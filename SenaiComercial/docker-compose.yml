@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  senai-comercial:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: senai-comercial-app
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+    networks:
+      - senai-network
+    environment:
+      - NODE_ENV=production
+
+networks:
+  senai-network:
+    driver: bridge

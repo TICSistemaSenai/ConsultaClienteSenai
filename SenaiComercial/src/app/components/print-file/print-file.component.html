@@ -1,0 +1,444 @@
+<button type="button" class="btn-print" printSectionId="relatorioCliente" printTitle="{{data.cnpj}}" ngxPrint >Imprimir</button>
+
+<div style="display: none;">
+    <div id="relatorioCliente" style="
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;">
+
+        <div style="
+            background: linear-gradient(135deg, #164293 0%, #1e56b8 100%);
+            padding: 0px;
+            text-align: center;">
+            <img src="assets/img/consulta-logo.png" class="logo" alt="Logo do SESI" aria-label="Logotipo do SESI"
+                style="width: 200px;">
+        </div>
+
+        <div style="padding: 40px;">
+
+            <div style="margin-bottom: 35px;
+                    background: white;
+                    border-radius: 8px;
+                    padding: 10px;
+                    box-shadow: 0 2px 4px rgba(22, 66, 147, 0.1);">
+                <h3 style="
+                    color: #164293;
+                    font-size: 18px;
+                    font-weight: 600;
+                    margin: 0 0 20px 0;
+                    padding-bottom: 10px;
+                    border-bottom: 2px solid #e8edf3;">
+                    Dados Cadastrais - {{ formatDateTime(data.dataconsulta) }}
+                </h3>
+
+                <div style="display: grid; gap: 16px;">
+
+                    <div style="
+                        display: flex;
+                        padding: 5px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <span style="
+                            font-weight: 600;
+                            color: #164293;
+                            min-width: 180px;
+                            font-size: 14px;">
+                            CNPJ:
+                        </span>
+                        <span style="
+                            color: #4a5568;
+                            font-size: 14px;">
+                            {{this.formatCNPJ(data.cnpj)}}
+                        </span>
+                    </div>
+
+                    <div style="
+                        display: flex;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <span style="
+                            font-weight: 600;
+                            color: #164293;
+                            min-width: 180px;
+                            font-size: 14px;">
+                            Razão Social:
+                        </span>
+                        <span style="
+                            color: #4a5568;
+                            font-size: 14px;">
+                            {{data.razaoSocial}}
+                        </span>
+                    </div>
+
+                    <div style="
+                        display: flex;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <span style="
+                            font-weight: 600;
+                            color: #164293;
+                            min-width: 180px;
+                            font-size: 14px;">
+                            Nome Fantasia:
+                        </span>
+                        <span style="
+                            color: #4a5568;
+                            font-size: 14px;">
+                            {{data.nomeFantasia}}
+                        </span>
+                    </div>
+
+                    <div style="
+                        display: flex;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <span style="
+                            font-weight: 600;
+                            color: #164293;
+                            min-width: 180px;
+                            font-size: 14px;">
+                            CNAE:
+                        </span>
+                        <span style="
+                            color: #4a5568;
+                            font-size: 14px;">
+                            {{data.cnaeFiscal}}
+                        </span>
+                    </div>
+
+                    <div style="
+                        display: flex;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <span style="
+                            font-weight: 600;
+                            color: #164293;
+                            min-width: 180px;
+                            font-size: 14px;">
+                            Endereço:
+                        </span>
+                        <span style="
+                            color: #4a5568;
+                            font-size: 14px;">
+                            {{data.logradouro}}
+                        </span>
+                    </div>
+                    <div style="
+                        display: flex;
+                        gap: 30px;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 60px;
+                                font-size: 14px;">
+                                Bairro:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.bairro}}
+                            </span>
+                        </div>
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 60px;
+                                font-size: 14px;">
+                                Cidade:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.cidade}}
+                            </span>
+                        </div>
+
+                    </div>
+                    <div style="
+                        display: flex;
+                        gap: 30px;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 60px;
+                                font-size: 14px;">
+                                CEP:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.cep}}
+                            </span>
+                        </div>
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 60px;
+                                font-size: 14px;">
+                                UF:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.uf}}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="
+                        display: flex;
+                        gap: 30px;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 80px;
+                                font-size: 14px;">
+                                Porte:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.porte}}
+                            </span>
+                        </div>
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 80px;
+                                font-size: 14px;">
+                                Categoria:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.segmentoCnae}}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="
+                        display: flex;
+                        gap: 30px;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 145px;
+                                font-size: 14px;">
+                                Situação Cadastral:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.descricaoSituacaoCadastral}}
+                            </span>
+                        </div>
+                        <div style="flex: 1; display: flex;">
+                            <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 145px;
+                                font-size: 14px;">
+                                Associado ao CIEPE:
+                            </span>
+                            <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                                {{data.associadoCiepe}}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style="
+                        display: flex;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                        <span style="
+                            font-weight: 600;
+                            color: #164293;
+                            min-width: 180px;
+                            font-size: 14px;">
+                            Sindicalização:
+                        </span>
+                        <span style="
+                            color: #4a5568;
+                            font-size: 14px;">
+                            {{data.status}}
+                        </span>
+                    </div>
+
+                    <div *ngIf="data.status == 'SINDICALIZADA'">
+                        <p style="
+                            font-weight: 600;
+                            color: #164293;
+                            min-width: 180px;
+                            font-size: 14px;">
+                            Sindicato(s):
+                        </p>
+                        <span style="
+                            color: #4a5568;
+                            font-size: 14px; ">
+                            <ul class="list-group">
+                                <li class="list-group-item text-center" *ngFor="let sind of data.sindicatos">
+                                    {{sind}}
+                                </li>
+                            </ul>
+                        </span>
+                    </div>
+
+                </div>
+                <div style="
+                        margin-top: 10px;
+                        display: flex;
+                        gap: 30px;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #f0f3f7;">
+                    <div>
+                        <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 80px;
+                                font-size: 14px;
+                                margin-right: 10px;">
+                            Situação Financeira SESI:
+                        </span>
+                        <br>
+                        <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                            {{data.sfSesi.toUpperCase()}} <span *ngIf="data.vlSesi > 0">({{data.vlSesi |
+                                currency:'BRL':'symbol':'1.2-2'}})</span>
+                        </span>
+                    </div>
+                    <div>
+                        <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 80px;
+                                font-size: 14px;
+                                margin-right: 10px;">
+                            Situação Financeira SENAI:
+                        </span>
+                        <br>
+                        <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                            {{data.sfSenai.toUpperCase()}} <span *ngIf="data.vlSenai  > 0">({{data.vlSenai |
+                                currency:'BRL':'symbol':'1.2-2'}})</span>
+                        </span>
+                    </div>
+                    <div>
+                        <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 80px;
+                                font-size: 14px;
+                                margin-right: 10px;">
+                            Situação Financeira CIEPE:
+                        </span>
+                        <br>
+                        <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                            {{data.sfCiepe.toUpperCase()}} <span *ngIf="data.vlCiepe > 0">({{data.vlCiepe |
+                                currency:'BRL':'symbol':'1.2-2'}})</span>
+                        </span>
+                    </div>
+                </div>
+                <div style="
+                margin-top: 10px;
+                        display: flex;
+                        gap: 30px;
+                        padding: 12px 0;">
+                    <div>
+                        <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 80px;
+                                font-size: 14px;
+                                margin-right: 10px;">
+                            Situação Financeira IEL:
+                        </span>
+                        <br>
+                        <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                            {{data.sfIel.toUpperCase()}} <span *ngIf="data.vlIel > 0">({{data.vlIel |
+                                currency:'BRL':'symbol':'1.2-2'}})</span>
+                        </span>
+                    </div>
+                    <div>
+                        <span style="
+                                font-weight: 600;
+                                color: #164293;
+                                min-width: 80px;
+                                font-size: 14px;
+                                margin-right: 10px;">
+                            Situação Financeira FIEPE:
+                        </span>
+                        <br>
+                        <span style="
+                                color: #4a5568;
+                                font-size: 14px;">
+                            {{data.sfFiepe.toUpperCase()}} <span *ngIf="data.vlFiepe > 0">({{data.vlFiepe |
+                                currency:'BRL':'symbol':'1.2-2'}})</span>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Elegibilidade ao Desconto -->
+            <div style="
+                margin-top: 900px;
+                background: linear-gradient(135deg, #f8f9fc 0%, #e8edf3 100%);
+                border-radius: 10px;
+                padding: 30px;
+                text-align: center;
+                border: 2px solid #164293;">
+
+                <h3 style="
+                    color: #164293;
+                    font-size: 20px;
+                    font-weight: 600;
+                    margin: 0 0 20px 0;">
+                    Elegibilidade ao Desconto
+                </h3>
+
+                <div style="
+                    background: white;
+                    border-radius: 8px;
+                    padding: 10px;
+                    box-shadow: 0 2px 4px rgba(22, 66, 147, 0.1);">
+
+                    <h2 style="
+                        color: #164293;">
+                        {{data.resultLabel}}
+                    </h2>
+
+                    <p style="
+                        color: #4a5568;">
+                        {{data.resultBody}}
+                    </p>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
